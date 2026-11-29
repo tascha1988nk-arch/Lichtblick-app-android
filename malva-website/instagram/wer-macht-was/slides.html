@@ -1,0 +1,153 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Outfit;font-weight:400;src:url(../../src/assets/fonts/outfit-latin-400-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:500;src:url(../../src/assets/fonts/outfit-latin-500-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(../../src/assets/fonts/outfit-latin-600-normal.woff2)}
+:root{--g:#1F3D33;--c:#F4F2EE;--m:#4E5A55;--l:#A58BEA;--ll:#C3B1F2;--lt:#7B5CD6;--sl:#9CCBA8;--gt:#2F6B48;--tint:#ECE9F6;--sage:#E3EEE6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,sans-serif;background:#888}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:110px 100px 180px;display:flex;flex-direction:column;justify-content:center}
+.dark{background:var(--g);color:var(--c)} .light{background:var(--c);color:var(--g)}
+.hl{color:var(--ll)} .light .hl{color:var(--lt)}
+.kicker{font-weight:600;font-size:34px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:36px;color:var(--sl)}
+.light .kicker{color:var(--lt)}
+h1{font-weight:600;font-size:122px;line-height:1.02;letter-spacing:-.035em}
+h2{font-weight:600;font-size:84px;line-height:1.06;letter-spacing:-.03em}
+.body{font-size:44px;line-height:1.42;margin-top:44px;font-weight:500}
+.dark .body{color:#E4E8E2} .light .body{color:var(--m)}
+.src{position:absolute;left:100px;right:100px;bottom:150px;font-size:24px;line-height:1.35;opacity:.7}
+.foot{position:absolute;left:100px;right:96px;bottom:70px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:20px;font-weight:600;font-size:42px;letter-spacing:-.03em}
+.brand svg{height:56px;width:auto}
+.num{font-size:34px;font-weight:500;opacity:.7}
+.swipe{font-size:38px;font-weight:600;color:var(--ll)}
+.light .swipe{color:var(--lt)}
+.deco{position:absolute;right:-140px;top:-120px;width:620px;opacity:.10}
+
+/* Kacheln */
+.tiles{display:grid;gap:28px;margin-top:50px}
+.tile{border-radius:36px;padding:40px 44px}
+.tile .n{font-weight:600;font-size:96px;letter-spacing:-.04em;line-height:1}
+.tile .n small{font-size:48px;font-weight:500;letter-spacing:-.02em}
+.tile p{font-size:36px;line-height:1.38;margin-top:12px;font-weight:500}
+.t-white{background:#fff}
+.t-lila{background:var(--tint)}
+.t-sage{background:var(--sage)}
+.t-dark{background:rgba(244,242,238,.08);border:1px solid rgba(244,242,238,.18)}
+.t-dark p{color:#E4E8E2}
+
+.list{list-style:none;display:flex;flex-direction:column;gap:30px;margin-top:44px}
+.list li{font-size:42px;line-height:1.3;font-weight:500;display:grid;grid-template-columns:52px 1fr;gap:30px;align-items:start}
+.list li svg{width:52px;height:52px;margin-top:2px}
+.list b{font-weight:600}
+.list .small{display:block;font-size:32px;line-height:1.35;font-weight:400;opacity:.85;margin-top:6px}
+.note{margin-top:44px;padding:30px 38px;border-radius:30px;font-size:38px;line-height:1.35;font-weight:600}
+.light .note{background:var(--g);color:var(--c)}
+.dark .note{background:var(--ll);color:var(--g)}
+
+.four{display:flex;gap:26px;margin:10px 0 56px}
+.four svg{width:120px;height:auto}
+
+.cta{display:flex;flex-direction:column;gap:22px;margin-top:50px}
+.cta div{display:flex;align-items:center;gap:24px;background:rgba(244,242,238,.08);border:1px solid rgba(244,242,238,.2);border-radius:999px;padding:24px 40px;font-size:44px;font-weight:600}
+.cta span.ic{width:74px;height:74px;border-radius:50%;background:var(--ll);color:var(--g);display:grid;place-items:center;font-size:36px;flex:none}
+.big-sage{color:var(--sl);font-weight:600;font-size:64px;line-height:1.15;margin-top:56px;letter-spacing:-.02em}
+.handle{display:inline-block;margin-top:50px;background:var(--g);color:var(--c);border-radius:999px;padding:26px 52px;font-size:56px;font-weight:600;letter-spacing:-.02em}
+.mark-big{width:230px;margin-bottom:60px}
+</style></head><body>
+</head><body>
+<template id="mark-d"><svg viewBox="0 0 200 200"><path transform="translate(84 104) rotate(-26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#C3B1F2" fill-opacity=".92"/><path transform="translate(116 104) rotate(26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#9CCBA8" fill-opacity=".85"/></svg></template>
+<template id="mark-h"><svg viewBox="0 0 200 200"><path transform="translate(84 104) rotate(-26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#A58BEA" fill-opacity=".9"/><path transform="translate(116 104) rotate(26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#7FAF8E" fill-opacity=".82"/></svg></template>
+<template id="mark-h"><svg viewBox="0 0 200 200"><path transform="translate(84 104) rotate(-26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#A58BEA" fill-opacity=".9"/><path transform="translate(116 104) rotate(26)" d="M0 -62 C34 -30 34 30 0 62 C-34 30 -34 -30 0 -62 Z" fill="#7FAF8E" fill-opacity=".82"/></svg></template>
+
+<style>
+.big{font-weight:600;font-size:96px;line-height:1.04;letter-spacing:-.035em}
+.mid{font-weight:600;font-size:74px;line-height:1.08;letter-spacing:-.03em}
+.lead2{font-size:40px;line-height:1.42;font-weight:500;margin-top:36px}
+.dark .lead2{color:#E4E8E2} .light .lead2{color:var(--m)}
+.facts2{display:flex;flex-direction:column;gap:18px;margin-top:44px}
+.facts2 div{border-radius:28px;padding:24px 32px;font-size:36px;line-height:1.35;font-weight:500;display:grid;grid-template-columns:200px 1fr;gap:20px}
+.facts2 b{font-weight:600}
+.dark .facts2 div{background:rgba(244,242,238,.08);border:1px solid rgba(244,242,238,.18);color:#E4E8E2}
+.dark .facts2 b{color:var(--sl)}
+.light .facts2 div{background:#fff;color:var(--g)}
+.light .facts2 b{color:var(--lt)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 14px;margin-top:30px}
+.tbl td{background:#fff;padding:22px 26px;font-size:34px;font-weight:600;color:var(--g)}
+.tbl td:first-child{border-radius:24px 0 0 24px}
+.tbl td:last-child{border-radius:0 24px 24px 0;text-align:right;white-space:nowrap}
+.yes{color:#2F6B48} .no{color:#B4434A}
+</style>
+
+<section class="slide dark" id="s1">
+  <span class="deco" data-mark="d"></span>
+  <p class="kicker">Kurz erklärt</p>
+  <h2 class="big">Therapeut:in, Heilpraktiker:in, Berater:in, Coach: <span class="hl">Wer macht was?</span></h2>
+  <p class="lead2">Und wer bezahlt das eigentlich? Wisch dich durch.</p>
+  <div class="foot"><div class="brand" data-mark="d"><span>malva</span></div><span class="swipe">Wischen →</span></div>
+</section>
+
+<section class="slide light" id="s2">
+  <p class="kicker">1 · Psychotherapeut:in</p>
+  <h2 class="mid">Behandelt psychische <span class="hl">Erkrankungen.</span></h2>
+  <div class="facts2">
+    <div><b>Ausbildung</b><span>Studium und mehrjährige Weiterbildung, staatliche Approbation</span></div>
+    <div><b>Für wen</b><span>z. B. Depression, Angststörungen, Traumafolgen</span></div>
+    <div><b>Wer zahlt</b><span>die Krankenkasse, mit Kassensitz oder über die Kostenerstattung</span></div>
+  </div>
+  <div class="foot"><div class="brand" data-mark="h"><span>malva</span></div><span class="num">2 / 7</span></div>
+</section>
+
+<section class="slide dark" id="s3">
+  <p class="kicker">2 · Heilpraktiker:in für Psychotherapie</p>
+  <h2 class="mid">Darf ebenfalls psychische Erkrankungen <span class="hl">behandeln.</span></h2>
+  <div class="facts2">
+    <div><b>Ausbildung</b><span>staatliche Erlaubnis nach einer Überprüfung beim Gesundheitsamt</span></div>
+    <div><b>Für wen</b><span>z. B. Ängste, Krisen, Beziehungsthemen, oft mit eigenen Methoden</span></div>
+    <div><b>Wer zahlt</b><span>meist du selbst, manchmal private Zusatzversicherungen. Die gesetzliche Kasse zahlt nicht.</span></div>
+  </div>
+  <div class="foot"><div class="brand" data-mark="d"><span>malva</span></div><span class="num">3 / 7</span></div>
+</section>
+
+<section class="slide light" id="s4" style="background:var(--tint)">
+  <p class="kicker">3 · Psychologische Berater:in</p>
+  <h2 class="mid">Begleitet dich durch <span class="hl">schwere Lebensphasen.</span></h2>
+  <div class="facts2">
+    <div><b>Wobei</b><span>Stress, Trennung, Trauer, Überforderung, Familie</span></div>
+    <div><b>Wichtig</b><span>behandelt keine Krankheiten, fängt aber oft früh auf</span></div>
+    <div><b>Wer zahlt</b><span>du selbst, die Krankenkasse zahlt nicht</span></div>
+  </div>
+  <div class="foot"><div class="brand" data-mark="h"><span>malva</span></div><span class="num">4 / 7</span></div>
+</section>
+
+<section class="slide dark" id="s5">
+  <p class="kicker">4 · Coach</p>
+  <h2 class="mid">Hilft dir, <span class="hl">Ziele und Veränderungen</span> anzugehen.</h2>
+  <div class="facts2">
+    <div><b>Wobei</b><span>Beruf, Neuorientierung, Selbstwert, Burnout vorbeugen</span></div>
+    <div><b>Wichtig</b><span>behandelt keine Krankheiten. Der Begriff ist nicht geschützt, achte auf die Ausbildung.</span></div>
+    <div><b>Wer zahlt</b><span>du selbst, die Krankenkasse zahlt nicht</span></div>
+  </div>
+  <div class="foot"><div class="brand" data-mark="d"><span>malva</span></div><span class="num">5 / 7</span></div>
+</section>
+
+<section class="slide light" id="s6">
+  <p class="kicker">Auf einen Blick</p>
+  <h2 class="mid">Zahlt die gesetzliche Krankenkasse?</h2>
+  <table class="tbl">
+    <tr><td>Psychotherapeut:in</td><td class="yes">✓ ja</td></tr>
+    <tr><td>Heilpraktiker:in für Psychotherapie</td><td class="no">✗ nein</td></tr>
+    <tr><td>Psychologische Berater:in</td><td class="no">✗ nein</td></tr>
+    <tr><td>Coach</td><td class="no">✗ nein</td></tr>
+  </table>
+  <div class="foot"><div class="brand" data-mark="h"><span>malva</span></div><span class="num">6 / 7</span></div>
+</section>
+
+<section class="slide dark" id="s7" style="text-align:center;align-items:center">
+  <span class="mark-big" data-mark="d"></span>
+  <h2 class="mid">Genau da <span class="hl">setzt Malva an.</span></h2>
+  <p class="lead2">Wir wollen Therapie, Beratung und Coaching bezahlen, wenn das Geld fehlt. Auch dort, wo keine Krankenkasse hilft.</p>
+  <p class="lead2" style="color:var(--sl);font-weight:600">Speichern · Teilen · Weitersagen 💜</p>
+  <div class="foot"><div class="brand" data-mark="d"><span>malva</span></div><span class="num">7 / 7</span></div>
+</section>
+<script>document.querySelectorAll("[data-mark]").forEach(el=>el.prepend(document.getElementById("mark-"+el.dataset.mark).content.cloneNode(true)));</script></body></html>
